@@ -1,0 +1,45 @@
+{
+  "name": "ai-job-filter-extension",
+  "version": "1.0.0",
+  "description": "Filtrez intelligemment les offres d'emploi avec l'IA",
+  "author": "Nixus Security",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nixus-security/ai-job-filter-extension.git"
+  },
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "npm run clean && tsc && npm run copy-files",
+    "clean": "rimraf dist",
+    "copy-files": "npm run copy-manifest && npm run copy-assets && npm run copy-styles && npm run copy-html",
+    "copy-manifest": "copyfiles -f src/manifest.json dist",
+    "copy-assets": "copyfiles -u 1 assets/**/* dist",
+    "copy-styles": "copyfiles -u 1 src/styles/*.css dist",
+    "copy-html": "copyfiles -u 1 src/popup/*.html dist",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write \"src/**/*.{ts,css,html,json}\"",
+    "test": "echo \"No tests yet\" && exit 0",
+    "package": "npm run build && cd dist && zip -r ../ai-job-filter-extension.zip ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "copyfiles": "^2.4.1",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.4.2"
+  },
+  "keywords": [
+    "chrome-extension",
+    "job-search",
+    "ai",
+    "openai",
+    "linkedin",
+    "indeed",
+    "recruitment",
+    "job-filter"
+  ]
+}
